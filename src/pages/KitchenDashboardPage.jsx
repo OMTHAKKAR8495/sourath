@@ -94,6 +94,27 @@ export default function KitchenDashboardPage() {
     }
   };
 
+  const toggleUrgent = async (ord) => {
+    if (!supabase) return;
+    await supabase.from('orders').update({ is_urgent: !ord.is_urgent }).eq('id', ord.id);
+    fetchOrders();
+  };
+
+  const rejectOrder = async (ord) => {
+    const reason = window.prompt('Enter rejection reason (e.g., Item out of stock):');
+    if (!reason || !reason.trim()) return;
+    await supabase
+      .from('orders')
+      .update({ order_status: 'cancelled', rejection_reason: reason.trim(), updated_at: new Date().toISOString() })
+      .eq('id', ord.id);
+    fetchOrders();
+  };
+
+  const elapsedMinutes = (createdAt) => {
+    const diff = Math.max(0, Math.floor((Date.now() - new Date(createdAt).getTime()) / 60000));
+    return `${diff}m`;
+  };
+
   return (
     <section className="section-pad pt-4">
       <div className="container-fluid px-3 px-lg-4">
@@ -149,8 +170,12 @@ export default function KitchenDashboardPage() {
                             </span>
                           </div>
 
-                          <div className="small text-muted-warm mb-2">
-                            {new Date(ord.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                          <div className="small text-muted-warm mb-2 d-flex justify-content-between">
+                            <span>{new Date(ord.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+                            <span className="fw-semibold text-terracotta">
+                              <i className="bi bi-stopwatch me-1"></i>{elapsedMinutes(ord.created_at)}
+                              {ord.is_urgent && <span className="badge bg-danger ms-1">URGENT</span>}
+                            </span>
                           </div>
 
                           <ul className="list-unstyled small mb-2 border-top pt-2">
@@ -174,13 +199,40 @@ export default function KitchenDashboardPage() {
                           </div>
 
                           {col.next && (
-                            <button
-                              type="button"
-                              className={`btn ${col.btnClass} btn-sm w-100`}
-                              onClick={() => updateOrderStatus(ord.id, col.next)}
-                            >
-                              {col.btnLabel}
-                            </button>
+                            <div className="d-flex flex-column gap-1">
+                              <button
+                                type="button"
+                                className={`btn ${col.btnClass} btn-sm w-100`}
+                                onClick={() => updateOrderStatus(ord.id, col.next)}
+                              >
+                                {col.btnLabel}
+                              </button>
+                              <div className="d-flex gap-1">
+                                <button
+                                  type="button"
+                                  className="btn btn-outline-warning btn-sm flex-grow-1"
+                                  onClick={() => toggleUrgent(ord)}
+                                >
+                                  {ord.is_urgent ? 'Unmark Urgent' : 'Urgent'}
+                                </button>
+                                <button
+                                  type="button"
+                                  className="btn btn-outline-secondary btn-sm"
+                                  onClick={() => window.print()}
+                                  title="Print Kitchen Ticket"
+                                >
+                                  <i className="bi bi-printer"></i>
+                                </button>
+                                <button
+                                  type="button"
+                                  className="btn btn-outline-danger btn-sm"
+                                  onClick={() => rejectOrder(ord)}
+                                  title="Reject Order"
+                                >
+                                  <i className="bi bi-x-circle"></i>
+                                </button>
+                              </div>
+                            </div>
                           )}
                         </div>
                       ))

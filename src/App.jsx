@@ -17,6 +17,7 @@ import CheckoutPage from './pages/CheckoutPage.jsx';
 import OrderTrackingPage from './pages/OrderTrackingPage.jsx';
 import KitchenDashboardPage from './pages/KitchenDashboardPage.jsx';
 import AdminDashboardPage from './pages/AdminDashboardPage.jsx';
+import WaiterDashboardPage from './pages/WaiterDashboardPage.jsx';
 import LoginPortalSelectPage from './pages/LoginPortalSelectPage.jsx';
 import CustomerLoginPage from './pages/CustomerLoginPage.jsx';
 import KitchenLoginPage from './pages/KitchenLoginPage.jsx';
@@ -91,6 +92,8 @@ export default function App() {
             <Route path="/kitchen.html" element={<Navigate to="/kitchen" replace />} />
             <Route path="/admin-dashboard" element={<AdminDashboardPage />} />
             <Route path="/admin-dashboard.html" element={<Navigate to="/admin-dashboard" replace />} />
+            <Route path="/waiter" element={<WaiterDashboardPage />} />
+            <Route path="/waiter.html" element={<Navigate to="/waiter" replace />} />
             <Route path="/customer-login" element={<CustomerLoginPage />} />
             <Route path="/customer-login.html" element={<Navigate to="/customer-login" replace />} />
             <Route path="/kitchen-login" element={<KitchenLoginPage />} />

@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { supabase, isSupabaseConfigured } from '../lib/supabase.js';
+
+const API_BASE = import.meta.env.VITE_API_BASE_URL || '';
 
 const STEPS = [
   { key: 'placed', label: 'Order Placed', icon: 'bi-receipt' },
@@ -12,29 +14,44 @@ const STEPS = [
 
 export default function OrderTrackingPage() {
   const { orderId } = useParams();
+  const [searchParams] = useSearchParams();
+  const token = searchParams.get('token') || '';
   const [order, setOrder] = useState(null);
   const [orderItems, setOrderItems] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     document.title = 'Live Order Tracking · Sorath Dining';
-    if (!isSupabaseConfigured || !supabase || !orderId) {
+    if (!orderId) {
       setLoading(false);
       return;
     }
 
     async function fetchOrder() {
-      const [{ data: ord }, { data: items }] = await Promise.all([
-        supabase.from('orders').select('*').eq('id', orderId).maybeSingle(),
-        supabase.from('order_items').select('*').eq('order_id', orderId),
-      ]);
-      if (ord) setOrder(ord);
-      if (items) setOrderItems(items);
-      setLoading(false);
+      try {
+        if (token) {
+          const res = await fetch(`${API_BASE}/api/orders/track/${encodeURIComponent(orderId)}?token=${encodeURIComponent(token)}`);
+          if (res.ok) {
+            const data = await res.json();
+            setOrder(data.order);
+            setOrderItems(data.order?.order_items || []);
+          }
+        } else if (isSupabaseConfigured && supabase) {
+          const [{ data: ord }, { data: items }] = await Promise.all([
+            supabase.from('orders').select('*').eq('id', orderId).maybeSingle(),
+            supabase.from('order_items').select('*').eq('order_id', orderId),
+          ]);
+          if (ord) setOrder(ord);
+          if (items) setOrderItems(items);
+        }
+      } finally {
+        setLoading(false);
+      }
     }
 
     fetchOrder();
 
+    if (!isSupabaseConfigured || !supabase) return;
     const channel = supabase
       .channel(`order-track-${orderId}`)
       .on(
@@ -50,7 +67,7 @@ export default function OrderTrackingPage() {
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [orderId]);
+  }, [orderId, token]);
 
   if (loading) {
     return (
@@ -138,9 +155,14 @@ export default function OrderTrackingPage() {
             <span className="small text-muted-warm">
               <i className="bi bi-broadcast text-success me-1"></i>Live updates enabled — no refresh needed
             </span>
-            <Link to={`/menu?table=${order.table_number}`} className="btn btn-fluent-outline btn-sm">
-              Order More for Table {order.table_number}
-            </Link>
+            <div className="d-flex gap-2">
+              <button type="button" className="btn btn-fluent-outline btn-sm" onClick={() => window.print()}>
+                <i className="bi bi-printer me-1"></i>Print Receipt
+              </button>
+              <Link to={`/menu?table=${order.table_number}`} className="btn btn-terracotta btn-sm">
+                Order More for Table {order.table_number}
+              </Link>
+            </div>
           </div>
         </div>
       </div>

@@ -137,7 +137,7 @@ export default function CheckoutPage() {
                 <div className="fw-bold mb-1">Thank you for dining at Sorath!</div>
                 Show Order Number <strong>{counterOrder.orderNumber}</strong> ({paymentMethod.toUpperCase()}) at the counter.
                 <div className="mt-3">
-                  <Link to={`/order/${counterOrder.orderId}`} className="btn btn-terracotta btn-sm">
+                  <Link to={`/order/${counterOrder.orderId}?token=${encodeURIComponent(counterOrder.trackingToken || '')}`} className="btn btn-terracotta btn-sm">
                     View Live Order Status
                   </Link>
                 </div>
@@ -365,7 +365,7 @@ export default function CheckoutPage() {
                 <div className="fw-bold mb-1">Thank you for dining at Sorath!</div>
                 Show Order Number <strong>{counterOrder.orderNumber}</strong> ({paymentMethod.toUpperCase()}) at the counter.
                 <div className="mt-3">
-                  <Link to={`/order/${counterOrder.orderId}`} className="btn btn-terracotta btn-sm">
+                  <Link to={`/order/${counterOrder.orderId}?token=${encodeURIComponent(counterOrder.trackingToken || '')}`} className="btn btn-terracotta btn-sm">
                     View Live Order Status
                   </Link>
                 </div>
