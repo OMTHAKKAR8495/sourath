@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu — Sorath Dining · Airport Circle, Vadodara</title>
+  <meta name="description" content="Explore Sorath Dining's multi-hierarchy menu featuring authentic Kathiyawadi thalis, Punjabi tandoor favourites, Indo-Chinese wok dishes, and kulhad beverages.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/fluent-warm.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Shared Warm Acrylic Navbar -->
+  <nav class="navbar navbar-expand-lg sticky-top navbar-acrylic" aria-label="Primary Navigation">
+    <div class="container">
+      <a class="brand-lockup" href="index.html">
+        <svg class="brand-emblem emblem-glow" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="sorathEmblemGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#C69B4B"/>
+              <stop offset="100%" stop-color="#B84A27"/>
+            </linearGradient>
+          </defs>
+          <polygon points="32,3 61,32 32,61 3,32" fill="#2B211B" stroke="url(#sorathEmblemGrad)" stroke-width="2.5"/>
+          <polygon points="32,12 52,32 32,52 12,32" fill="none" stroke="#C69B4B" stroke-opacity="0.7" stroke-width="1.5"/>
+          <polygon points="32,21 43,32 32,43 21,32" fill="url(#sorathEmblemGrad)"/>
+          <circle cx="32" cy="32" r="3" fill="#FAF6F0"/>
+        </svg>
+        <span class="brand-wordmark">
+          <span class="brand-wordmark-main">SORATH</span>
+          <span class="brand-wordmark-sub">Airport Circle · Vadodara</span>
+        </span>
+      </a>
+
+      <div class="d-flex align-items-center gap-2 order-lg-3">
+        <span class="acrylic-pill d-none d-xl-inline-flex" data-live-status="short">
+          <span class="status-dot open"></span>
+          <span class="status-text">Split-Shift Dining</span>
+        </span>
+        <a href="contact.html#reserve" class="btn btn-terracotta btn-sm d-none d-sm-inline-flex align-items-center gap-1">
+          <i class="bi bi-calendar2-heart"></i> Plan Visit
+        </a>
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sorathOffcanvas" aria-controls="sorathOffcanvas" aria-label="Toggle navigation">
+          <i class="bi bi-list fs-2 text-espresso"></i>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse order-lg-2 justify-content-center">
+        <ul class="navbar-nav align-items-lg-center gap-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active" href="menu.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Menu</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="menu.html"><i class="bi bi-grid me-2 text-terracotta"></i>Full Multi-Cuisine Menu</a></li>
+              <li><hr class="dropdown-divider opacity-50"></li>
+              <li><a class="dropdown-item" href="menu.html?cuisine=Kathiyawadi">Kathiyawadi Heritage</a></li>
+              <li><a class="dropdown-item" href="menu.html?cuisine=Punjabi">Punjabi &amp; Tandoor</a></li>
+              <li><a class="dropdown-item" href="menu.html?cuisine=Indo-Chinese">Indo-Chinese Wok</a></li>
+              <li><a class="dropdown-item" href="menu.html?cuisine=Beverages%20%26%20Desserts">Beverages &amp; Desserts</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="story.html">Our Story</a></li>
+          <li class="nav-item"><a class="nav-link" href="blog.html">Journal</a></li>
+          <li class="nav-item"><a class="nav-link" href="memo.html">Memos</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="admin.html"><i class="bi bi-sliders2 me-1"></i>Studio</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Offcanvas -->
+  <div class="offcanvas offcanvas-end bg-parchment" tabindex="-1" id="sorathOffcanvas" aria-labelledby="sorathOffcanvasLabel">
+    <div class="offcanvas-header border-bottom">
+      <h5 class="offcanvas-title font-heritage" id="sorathOffcanvasLabel">Sorath Dining</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="nav flex-column gap-1">
+        <li class="nav-item"><a class="nav-link fw-semibold text-espresso" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold text-terracotta" href="menu.html">Menu &amp; Dishes</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold text-espresso" href="story.html">Our Story &amp; Spaces</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold text-espresso" href="blog.html">Editorial Journal</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold text-espresso" href="memo.html">Memos &amp; Guest Memories</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold text-espresso" href="contact.html">Contact &amp; Hours</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold text-espresso" href="admin.html">Owner Studio</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="row align-items-end g-3">
+        <div class="col-lg-8 reveal">
+          <span class="eyebrow mb-2">Pure Vegetarian · Multi-Cuisine</span>
+          <h1 class="display-5 fw-bold mb-2">Our <span class="font-heritage fst-italic text-terracotta fw-semibold">Heritage Menu</span></h1>
+          <p class="text-secondary-warm mb-0" style="max-width: 60ch;">
+            Filter seamlessly across <strong>Cuisine → Category → Dietary Tags</strong>, or search any dish instantly. Average meal ₹200–400 per person.
+          </p>
+        </div>
+        <div class="col-lg-4 text-lg-end reveal reveal-delay-1">
+          <span id="menu-override-badge" class="badge rounded-pill bg-warning-subtle text-warning-emphasis border border-warning-subtle d-none me-2">
+            <i class="bi bi-pencil-fill me-1"></i>Studio Edits Active
+          </span>
+          <span class="acrylic-pill">
+            <span class="veg-mark"></span> 100% Pure Veg Kitchen
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Multi-Hierarchy Filter Panel -->
+  <section class="py-4 border-bottom bg-parchment-deep" style="border-color: var(--border-subtle) !important;">
+    <div class="container">
+      <div class="fluent-card p-3 p-md-4">
+        <div class="row g-3 align-items-center mb-3">
+          <div class="col-lg-7">
+            <div class="small fw-bold text-uppercase text-muted-warm mb-2" style="letter-spacing:0.08em;">1. Choose Cuisine</div>
+            <div class="d-flex flex-wrap gap-2" id="cuisine-filters" role="group" aria-label="Filter by cuisine"></div>
+          </div>
+          <div class="col-lg-5">
+            <div class="small fw-bold text-uppercase text-muted-warm mb-2" style="letter-spacing:0.08em;">Search Dishes</div>
+            <div class="input-group">
+              <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted-warm"></i></span>
+              <input type="search" id="menu-search" class="form-control border-start-0" placeholder="Try 'rotlo', 'paneer', 'jain', 'noodles'..." aria-label="Search menu dishes">
+              <button type="button" id="menu-reset-btn" class="btn btn-outline-secondary" title="Clear all filters">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3 pt-3 border-top" style="border-color: var(--border-subtle) !important;">
+          <div class="col-md-6">
+            <div class="small fw-bold text-uppercase text-muted-warm mb-2" style="letter-spacing:0.08em;">2. Sub-Category</div>
+            <div class="d-flex flex-wrap gap-2" id="category-filters" role="group" aria-label="Filter by category"></div>
+          </div>
+          <div class="col-md-6">
+            <div class="small fw-bold text-uppercase text-muted-warm mb-2" style="letter-spacing:0.08em;">3. Dietary &amp; Highlight Tags</div>
+            <div class="d-flex flex-wrap gap-2" id="dietary-filters" role="group" aria-label="Filter by dietary tag"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center mt-3 px-1 flex-wrap gap-2">
+        <div class="small text-secondary-warm" id="menu-result-count">Loading menu...</div>
+        <div class="d-flex align-items-center gap-2">
+          <label for="menu-sort" class="small text-muted-warm mb-0">Sort:</label>
+          <select id="menu-sort" class="form-select form-select-sm" style="width:auto;">
+            <option value="featured">Featured First</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name-asc">Name: A to Z</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dish Grid -->
+  <main class="section-pad pt-4">
+    <div class="container">
+      <div class="row g-4" id="menu-grid">
+        <div class="col-12 text-center py-5 text-muted-warm">Loading dishes...</div>
+      </div>
+
+      <!-- Helpful Jain & Group Customization Callout -->
+      <div class="fluent-card p-4 mt-5 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+        <div>
+          <h3 class="h5 fw-bold mb-1"><i class="bi bi-heart-pulse text-terracotta me-2"></i>Jain &amp; Low-Spice Customisation</h3>
+          <p class="small text-secondary-warm mb-0">Almost all Kathiyawadi &amp; Punjabi curries marked <strong>Jain Available</strong> are prepared separately without onion, garlic, or root vegetables on request. Planning a family group of 12+? Call ahead for coordinated service.</p>
+        </div>
+        <a href="tel:09558526363" class="btn btn-terracotta flex-shrink-0"><i class="bi bi-telephone-fill me-1"></i> Call 095585 26363</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Dish Detail Modal (Warm Fluent) -->
+  <div class="modal fade" id="dishDetailModal" tabindex="-1" aria-labelledby="dishDetailTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 overflow-hidden" style="border-radius: 18px; box-shadow: var(--shadow-fluent-lg);">
+        <div class="row g-0">
+          <div class="col-md-5 position-relative bg-parchment-deep">
+            <img id="modal-dish-img" src="" alt="" class="w-100 h-100" style="min-height:260px;object-fit:cover;">
+          </div>
+          <div class="col-md-7 p-4 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <span id="modal-dish-cuisine" class="small fw-bold text-terracotta text-uppercase" style="letter-spacing:0.08em;"></span>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <h3 id="dishDetailTitle" class="h4 font-heritage fw-bold mb-2"></h3>
+            <div id="modal-dish-tags" class="d-flex flex-wrap gap-1 mb-3"></div>
+            <p id="modal-dish-desc" class="text-secondary-warm small flex-grow-1 mb-3"></p>
+            <div class="d-flex flex-wrap gap-3 py-2 px-3 rounded-3 bg-parchment mb-3 small">
+              <span><strong>Price:</strong> <span id="modal-dish-price" class="text-terracotta fw-bold"></span></span>
+              <span><strong>Prep:</strong> <span id="modal-dish-prep"></span></span>
+              <span><strong>Spice:</strong> <span id="modal-dish-spice"></span></span>
+            </div>
+            <div class="d-flex gap-2 justify-content-end">
+              <button type="button" class="btn btn-fluent-outline btn-sm" data-bs-dismiss="modal">Close</button>
+              <a href="contact.html#reserve" class="btn btn-terracotta btn-sm">Reserve a Table</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4 pb-4">
+        <div class="col-lg-5">
+          <div class="brand-wordmark mb-2">
+            <span class="brand-wordmark-main text-white">SORATH</span>
+            <span class="brand-wordmark-sub" style="color:#E5B96B;">Tradition, served better.</span>
+          </div>
+          <p class="small opacity-75 mb-0">Airport Circle, near Milan Party Plot, New VIP Road, Vadodara 390022. Also at Waghodia Chokdi.</p>
+        </div>
+        <div class="col-lg-4 small opacity-85">
+          <div class="fw-bold text-white mb-1">Unified Hours</div>
+          Lunch: 11:00 AM – 3:00 PM &nbsp;|&nbsp; Dinner: 7:00 PM – 11:00 PM
+        </div>
+        <div class="col-lg-3 text-lg-end">
+          <a href="tel:09558526363" class="btn btn-sm btn-outline-light rounded-pill"><i class="bi bi-telephone me-1"></i>095585 26363</a>
+        </div>
+      </div>
+      <hr class="footer-divider">
+      <div class="d-flex justify-content-between flex-wrap gap-2 small opacity-75">
+        <span>© <span data-current-year>2026</span> Sorath Dining · Airport Circle</span>
+        <a href="admin.html"><i class="bi bi-sliders2 me-1"></i>Edit Menu in Owner Studio</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/error-handler.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (async function () {
+      var esc = window.SorathStore.escapeHtml;
+      var inr = window.SorathStore.formatINR;
+
+      var menuData = await window.SorathStore.getMenu();
+      var allItems = Array.isArray(menuData.items) ? menuData.items : [];
+
+      if (window.SorathStore.hasLocalOverride('menu')) {
+        document.getElementById('menu-override-badge').classList.remove('d-none');
+      }
+
+      var params = new URLSearchParams(window.location.search);
+      var state = {
+        cuisine: params.get('cuisine') || 'All',
+        category: 'All',
+        dietary: 'All',
+        search: '',
+        sort: 'featured'
+      };
+
+      var cuisineBox = document.getElementById('cuisine-filters');
+      var categoryBox = document.getElementById('category-filters');
+      var dietBox = document.getElementById('dietary-filters');
+      var grid = document.getElementById('menu-grid');
+      var countEl = document.getElementById('menu-result-count');
+      var searchInput = document.getElementById('menu-search');
+      var sortSelect = document.getElementById('menu-sort');
+      var resetBtn = document.getElementById('menu-reset-btn');
+      var dishModal = new bootstrap.Modal(document.getElementById('dishDetailModal'));
+
+      function uniqueValues(items, key) {
+        var set = new Set();
+        items.forEach(function (i) { if (i[key]) set.add(i[key]); });
+        return Array.from(set);
+      }
+
+      function uniqueTags(items) {
+        var set = new Set();
+        items.forEach(function (i) { (i.dietary || []).forEach(function (d) { set.add(d); }); });
+        return Array.from(set);
+      }
+
+      function renderSpiceDots(level) {
+        var lv = Math.max(0, Math.min(3, Number(level) || 0));
+        if (lv === 0) return '<span class="small text-muted-warm">Mild</span>';
+        var dots = '';
+        for (var i = 1; i <= 3; i++) {
+          dots += '<span class="spice-dot ' + (i <= lv ? 'filled' : '') + '"></span>';
+        }
+        return '<span class="spice-dots" title="Spice level ' + lv + ' of 3">' + dots + '</span>';
+      }
+
+      function renderControls() {
+        var cuisines = ['All'].concat(uniqueValues(allItems, 'cuisine'));
+        cuisineBox.innerHTML = cuisines.map(function (c) {
+          return '<button type="button" class="filter-pill ' + (state.cuisine === c ? 'active' : '') + '" data-cuisine="' + esc(c) + '">' + esc(c) + '</button>';
+        }).join('');
+
+        var scoped = state.cuisine === 'All' ? allItems : allItems.filter(function (i) { return i.cuisine === state.cuisine; });
+        var categories = ['All'].concat(uniqueValues(scoped, 'category'));
+        if (categories.indexOf(state.category) === -1) state.category = 'All';
+        categoryBox.innerHTML = categories.map(function (cat) {
+          return '<button type="button" class="filter-pill filter-pill-sub ' + (state.category === cat ? 'active' : '') + '" data-category="' + esc(cat) + '">' + esc(cat) + '</button>';
+        }).join('');
+
+        var diets = ['All'].concat(uniqueTags(allItems));
+        dietBox.innerHTML = diets.map(function (d) {
+          return '<button type="button" class="filter-pill ' + (state.dietary === d ? 'active' : '') + '" data-diet="' + esc(d) + '">' + esc(d) + '</button>';
+        }).join('');
+      }
+
+      function getFilteredItems() {
+        var q = state.search.trim().toLowerCase();
+        var list = allItems.filter(function (item) {
+          if (state.cuisine !== 'All' && item.cuisine !== state.cuisine) return false;
+          if (state.category !== 'All' && item.category !== state.category) return false;
+          if (state.dietary !== 'All' && (item.dietary || []).indexOf(state.dietary) === -1) return false;
+          if (q) {
+            var hay = [item.name, item.description, item.cuisine, item.category, (item.dietary || []).join(' ')].join(' ').toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        list.sort(function (a, b) {
+          if (state.sort === 'price-asc') return (a.price || 0) - (b.price || 0);
+          if (state.sort === 'price-desc') return (b.price || 0) - (a.price || 0);
+          if (state.sort === 'name-asc') return String(a.name).localeCompare(String(b.name));
+          return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
+        });
+        return list;
+      }
+
+      function openDishModal(item) {
+        var imgEl = document.getElementById('modal-dish-img');
+        delete imgEl.dataset.fallbackApplied;
+        var host = imgEl.parentElement;
+        var oldBadge = host.querySelector('.badge-fallback');
+        if (oldBadge) oldBadge.remove();
+        imgEl.src = item.image;
+        imgEl.alt = item.name;
+
+        document.getElementById('modal-dish-cuisine').textContent = item.cuisine + ' · ' + item.category;
+        document.getElementById('dishDetailTitle').textContent = item.name;
+        document.getElementById('modal-dish-desc').textContent = item.description;
+        document.getElementById('modal-dish-price').textContent = inr(item.price);
+        document.getElementById('modal-dish-prep').textContent = item.prepTime || '12–15 mins';
+        document.getElementById('modal-dish-spice').innerHTML = renderSpiceDots(item.spiceLevel);
+        document.getElementById('modal-dish-tags').innerHTML = (item.dietary || []).map(function (d) {
+          var cls = d === 'Jain Available' ? 'jain' : d === 'Signature' ? 'signature' : d === 'Spicy' ? 'spicy' : '';
+          return '<span class="diet-chip ' + cls + '">' + esc(d) + '</span>';
+        }).join('');
+        dishModal.show();
+      }
+
+      function renderGrid() {
+        var items = getFilteredItems();
+        countEl.textContent = 'Showing ' + items.length + ' of ' + allItems.length + ' dishes';
+
+        if (!items.length) {
+          grid.innerHTML =
+            '<div class="col-12">' +
+              '<div class="fluent-card p-5 text-center">' +
+                '<i class="bi bi-search fs-1 text-muted-warm mb-2 d-block"></i>' +
+                '<h3 class="h5 fw-bold">No dishes matched those filters</h3>' +
+                '<p class="small text-secondary-warm mb-3">Try switching cuisine or clearing the dietary filter.</p>' +
+                '<button type="button" class="btn btn-terracotta btn-sm" id="empty-clear-btn">Clear All Filters</button>' +
+              '</div>' +
+            '</div>';
+          var clearBtn = document.getElementById('empty-clear-btn');
+          if (clearBtn) clearBtn.addEventListener('click', resetAll);
+          return;
+        }
+
+        grid.innerHTML = items.map(function (item) {
+          var chips = (item.dietary || []).map(function (d) {
+            var cls = d === 'Jain Available' ? 'jain' : d === 'Signature' ? 'signature' : d === 'Spicy' ? 'spicy' : '';
+            return '<span class="diet-chip ' + cls + '">' + esc(d) + '</span>';
+          }).join('');
+          return (
+            '<div class="col-sm-6 col-lg-4">' +
+              '<article class="fluent-card fluent-card-lift h-100 d-flex flex-column overflow-hidden" role="button" tabindex="0" data-dish-id="' + esc(item.id) + '">' +
+                '<div class="dish-img-wrap">' +
+                  '<img src="' + esc(item.image) + '" alt="' + esc(item.name) + '" loading="lazy">' +
+                  '<span class="price-badge">' + inr(item.price) + '</span>' +
+                '</div>' +
+                '<div class="p-3 d-flex flex-column flex-grow-1">' +
+                  '<div class="d-flex justify-content-between align-items-center mb-1">' +
+                    '<span class="small fw-semibold text-terracotta">' + esc(item.cuisine) + ' · ' + esc(item.category) + '</span>' +
+                    '<span class="veg-mark" title="Pure Vegetarian"></span>' +
+                  '</div>' +
+                  '<h3 class="h6 fw-bold mb-2">' + esc(item.name) + '</h3>' +
+                  '<p class="small text-secondary-warm flex-grow-1 mb-3">' + esc(item.description) + '</p>' +
+                  '<div class="d-flex flex-wrap gap-1 mb-3">' + chips + '</div>' +
+                  '<div class="d-flex justify-content-between align-items-center pt-2 border-top small text-muted-warm" style="border-color: var(--border-subtle) !important;">' +
+                    renderSpiceDots(item.spiceLevel) +
+                    '<span><i class="bi bi-clock me-1"></i>' + esc(item.prepTime || '12 mins') + '</span>' +
+                  '</div>' +
+                '</div>' +
+              '</article>' +
+            '</div>'
+          );
+        }).join('');
+
+        grid.querySelectorAll('[data-dish-id]').forEach(function (card) {
+          function open() {
+            var id = card.getAttribute('data-dish-id');
+            var found = allItems.find(function (i) { return i.id === id; });
+            if (found) openDishModal(found);
+          }
+          card.addEventListener('click', open);
+          card.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+          });
+        });
+      }
+
+      function resetAll() {
+        state = { cuisine: 'All', category: 'All', dietary: 'All', search: '', sort: 'featured' };
+        searchInput.value = '';
+        sortSelect.value = 'featured';
+        renderControls();
+        renderGrid();
+      }
+
+      cuisineBox.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-cuisine]');
+        if (!btn) return;
+        state.cuisine = btn.getAttribute('data-cuisine');
+        state.category = 'All';
+        renderControls();
+        renderGrid();
+      });
+      categoryBox.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-category]');
+        if (!btn) return;
+        state.category = btn.getAttribute('data-category');
+        renderControls();
+        renderGrid();
+      });
+      dietBox.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-diet]');
+        if (!btn) return;
+        state.dietary = btn.getAttribute('data-diet');
+        renderControls();
+        renderGrid();
+      });
+      searchInput.addEventListener('input', function () {
+        state.search = searchInput.value;
+        renderGrid();
+      });
+      sortSelect.addEventListener('change', function () {
+        state.sort = sortSelect.value;
+        renderGrid();
+      });
+      resetBtn.addEventListener('click', resetAll);
+
+      renderControls();
+      renderGrid();
+    })();
+  </script>
+</body>
+</html>

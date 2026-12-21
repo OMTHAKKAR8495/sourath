@@ -1,0 +1,55 @@
+{
+  "updatedAt": "2026-12-20",
+  "memos": [
+    {
+      "id": "memo-01",
+      "type": "Hours Clarification",
+      "title": "Unified Split-Shift Hours (Updated vs. Older 2 PM Google Listings)",
+      "body": "We welcome guests daily on a unified split-shift schedule: Lunch 11:00 AM – 3:00 PM and Dinner 7:00 PM – 11:00 PM. If you see an older 2:00 PM closing time on third-party maps or Google cache, please ignore it — our kitchen takes lunch orders smoothly until 2:45 PM.",
+      "author": "Management · Airport Circle",
+      "date": "Dec 18, 2026",
+      "pinned": true,
+      "badge": "Important Notice"
+    },
+    {
+      "id": "memo-02",
+      "type": "Announcement",
+      "title": "Outdoor Evening Patio Now Open Every Night From 7:00 PM",
+      "body": "Vadodara's cooler evenings are here! Enjoy open-air dining beneath our warm Edison lights and geometric brass lanterns alongside our fully renovated air-conditioned indoor hall. Early arrivals between 7:00 PM and 8:00 PM get the quickest patio table seating for groups of 4–10.",
+      "author": "Sorath Team",
+      "date": "Dec 14, 2026",
+      "pinned": true,
+      "badge": "Seating Update"
+    },
+    {
+      "id": "memo-03",
+      "type": "Branch & Group Note",
+      "title": "Planning a Post-Function Dinner Near Milan Party Plot or Waghodia Chokdi?",
+      "body": "For birthday tables, airport pickup dinners, or family gatherings of 12+ guests, call us on 095585 26363 at least 3 hours ahead so we can hold adjoining tables and customize Jain or low-spice platters. You can also visit our sister branch at Waghodia Chokdi, Vadodara.",
+      "author": "Hospitality Desk",
+      "date": "Dec 09, 2026",
+      "pinned": false,
+      "badge": "Group Dining"
+    },
+    {
+      "id": "memo-04",
+      "type": "Guest Memory",
+      "title": "“Stopped straight from the airport — felt like a warm family welcome.”",
+      "body": "We used to eat here when it was Shree Sorath Kathiyawadi years ago. Seeing the renovated brass-and-terracotta interiors while still tasting that exact sev tameta, fresh bajra rotlo, and thick kulhad chaas made our whole family smile. Kids loved the crispy Manchurian too!",
+      "author": "Hardik & Kinjal Desai · Harni Road",
+      "date": "Dec 04, 2026",
+      "pinned": false,
+      "badge": "Guest Memory"
+    },
+    {
+      "id": "memo-05",
+      "type": "Guest Memory",
+      "title": "“Our go-to spot near Airport Circle for honest ₹200–400 family meals.”",
+      "body": "Easy to reach from New VIP Road, calm lighting inside, and genuinely attentive staff who remembered our Jain request for paneer tikka and dal makhani. The outdoor seating at 8 PM has become a monthly family ritual for us.",
+      "author": "Bhavin Shah · Karelibaug",
+      "date": "Nov 28, 2026",
+      "pinned": false,
+      "badge": "Guest Memory"
+    }
+  ]
+}

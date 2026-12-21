@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Owner Studio — Sorath Dining · Airport Circle</title>
+  <meta name="description" content="Demo PIN-gated Owner Studio (PIN: 2026) to edit Sorath Dining menu.json and memos.json live in browser localStorage with JSON export and reset.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/fluent-warm.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Shared Warm Acrylic Navbar -->
+  <nav class="navbar navbar-expand-lg sticky-top navbar-acrylic" aria-label="Primary Navigation">
+    <div class="container">
+      <a class="brand-lockup" href="index.html">
+        <svg class="brand-emblem emblem-glow" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="sorathEmblemGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#C69B4B"/>
+              <stop offset="100%" stop-color="#B84A27"/>
+            </linearGradient>
+          </defs>
+          <polygon points="32,3 61,32 32,61 3,32" fill="#2B211B" stroke="url(#sorathEmblemGrad)" stroke-width="2.5"/>
+          <polygon points="32,12 52,32 32,52 12,32" fill="none" stroke="#C69B4B" stroke-opacity="0.7" stroke-width="1.5"/>
+          <polygon points="32,21 43,32 32,43 21,32" fill="url(#sorathEmblemGrad)"/>
+          <circle cx="32" cy="32" r="3" fill="#FAF6F0"/>
+        </svg>
+        <span class="brand-wordmark">
+          <span class="brand-wordmark-main">SORATH</span>
+          <span class="brand-wordmark-sub">Owner Studio · Demo</span>
+        </span>
+      </a>
+
+      <div class="d-flex align-items-center gap-2 order-lg-3">
+        <button type="button" id="studio-lock-btn" class="btn btn-fluent-outline btn-sm d-none">
+          <i class="bi bi-lock-fill me-1"></i>Lock
+        </button>
+        <a href="index.html" class="btn btn-espresso btn-sm">Back to Site</a>
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sorathOffcanvas" aria-controls="sorathOffcanvas" aria-label="Toggle navigation">
+          <i class="bi bi-list fs-2 text-espresso"></i>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse order-lg-2 justify-content-center">
+        <ul class="navbar-nav align-items-lg-center gap-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="story.html">Our Story</a></li>
+          <li class="nav-item"><a class="nav-link" href="blog.html">Journal</a></li>
+          <li class="nav-item"><a class="nav-link" href="memo.html">Memos</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link active" href="admin.html"><i class="bi bi-sliders2 me-1"></i>Studio</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Offcanvas -->
+  <div class="offcanvas offcanvas-end bg-parchment" tabindex="-1" id="sorathOffcanvas" aria-labelledby="sorathOffcanvasLabel">
+    <div class="offcanvas-header border-bottom">
+      <h5 class="offcanvas-title font-heritage" id="sorathOffcanvasLabel">Sorath Dining</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="nav flex-column gap-1">
+        <li class="nav-item"><a class="nav-link fw-semibold text-espresso" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold text-espresso" href="menu.html">Menu</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold text-espresso" href="story.html">Our Story</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold text-espresso" href="blog.html">Journal</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold text-espresso" href="memo.html">Memos</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold text-espresso" href="contact.html">Contact</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold text-terracotta" href="admin.html">Owner Studio</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PIN Gate -->
+  <section id="pin-gate-section" class="section-pad">
+    <div class="container">
+      <div class="pin-gate-card p-4 p-md-5 text-center">
+        <div class="mx-auto mb-3 d-inline-flex align-items-center justify-content-center rounded-circle" style="width:62px;height:62px;background:var(--accent-terracotta-soft);color:var(--accent-terracotta);">
+          <i class="bi bi-shield-lock-fill fs-2"></i>
+        </div>
+        <h1 class="h3 font-heritage fw-bold mb-1">Sorath Owner Studio</h1>
+        <p class="small text-secondary-warm mb-4">
+          Client-side pitch demo CMS. Changes save to <code>localStorage</code> and update the Menu &amp; Memos pages immediately.
+        </p>
+
+        <form id="pin-form" novalidate>
+          <label for="pin-input" class="small fw-bold text-uppercase text-muted-warm mb-2 d-block" style="letter-spacing:0.12em;">Enter 4-Digit Demo PIN</label>
+          <input type="password" inputmode="numeric" maxlength="4" id="pin-input" class="form-control pin-input mb-2" placeholder="••••" autocomplete="off" required>
+          <div id="pin-error" class="small text-danger fw-semibold mb-3 d-none">Incorrect PIN. Try demo PIN <strong>2026</strong>.</div>
+          <button type="submit" class="btn btn-terracotta w-100 py-2">
+            <i class="bi bi-unlock-fill me-1"></i> Unlock Studio
+          </button>
+        </form>
+
+        <div class="mt-4 pt-3 border-top small text-muted-warm">
+          Pitch Demo PIN: <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle px-2 py-1">2026</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Unlocked Studio Workspace -->
+  <main id="studio-workspace" class="section-pad pt-4 d-none">
+    <div class="container">
+      <div class="row align-items-end g-3 mb-4">
+        <div class="col-lg-7">
+          <span class="eyebrow mb-1">Live Client-Side Editor</span>
+          <h1 class="h2 fw-bold mb-1">Owner Content Studio</h1>
+          <p class="small text-secondary-warm mb-0">Edit <code>menu.json</code> and <code>memos.json</code> live. Export updated files anytime to commit back into the static site folder.</p>
+        </div>
+        <div class="col-lg-5 d-flex flex-wrap gap-2 justify-content-lg-end">
+          <button type="button" class="btn btn-fluent-outline btn-sm" id="export-menu-btn"><i class="bi bi-download me-1"></i>Export menu.json</button>
+          <button type="button" class="btn btn-fluent-outline btn-sm" id="export-memos-btn"><i class="bi bi-download me-1"></i>Export memos.json</button>
+          <button type="button" class="btn btn-outline-danger btn-sm rounded-pill" id="reset-all-btn"><i class="bi bi-arrow-counterclockwise me-1"></i>Reset to Default</button>
+        </div>
+      </div>
+
+      <!-- Studio Tabs -->
+      <ul class="nav nav-pills gap-2 mb-4" id="studioTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="filter-pill active" id="tab-menu-btn" data-bs-toggle="pill" data-bs-target="#tab-menu" type="button" role="tab">
+            <i class="bi bi-journal-richtext me-1"></i>Menu Dishes (<span id="count-menu">0</span>)
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="filter-pill" id="tab-memos-btn" data-bs-toggle="pill" data-bs-target="#tab-memos" type="button" role="tab">
+            <i class="bi bi-megaphone me-1"></i>Memos &amp; Memories (<span id="count-memos">0</span>)
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="filter-pill" id="tab-qa-btn" data-bs-toggle="pill" data-bs-target="#tab-qa" type="button" role="tab">
+            <i class="bi bi-shield-check me-1"></i>Fallback QA Test
+          </button>
+        </li>
+      </ul>
+
+      <div class="tab-content">
+        <!-- MENU EDITOR TAB -->
+        <div class="tab-pane fade show active" id="tab-menu" role="tabpanel">
+          <div class="row g-4">
+            <div class="col-lg-4">
+              <div class="fluent-card p-4">
+                <h2 class="h6 fw-bold mb-3" id="menu-form-title">Add New Dish</h2>
+                <form id="admin-menu-form" novalidate>
+                  <input type="hidden" id="edit-dish-id">
+                  <div class="mb-2">
+                    <label class="form-label small fw-semibold mb-1" for="dish-name">Dish Name *</label>
+                    <input type="text" class="form-control form-control-sm" id="dish-name" required data-rule="name" data-error="Dish name is required.">
+                    <div class="invalid-feedback"></div>
+                  </div>
+                  <div class="row g-2 mb-2">
+                    <div class="col-6">
+                      <label class="form-label small fw-semibold mb-1" for="dish-cuisine">Cuisine *</label>
+                      <select class="form-select form-select-sm" id="dish-cuisine" required>
+                        <option value="Kathiyawadi">Kathiyawadi</option>
+                        <option value="Punjabi">Punjabi</option>
+                        <option value="Indo-Chinese">Indo-Chinese</option>
+                        <option value="Beverages & Desserts">Beverages &amp; Desserts</option>
+                      </select>
+                    </div>
+                    <div class="col-6">
+                      <label class="form-label small fw-semibold mb-1" for="dish-price">Price (₹) *</label>
+                      <input type="number" class="form-control form-control-sm" id="dish-price" min="10" max="10000" required data-rule="price" data-error="Enter ₹10–₹10000.">
+                      <div class="invalid-feedback"></div>
+                    </div>
+                  </div>
+                  <div class="row g-2 mb-2">
+                    <div class="col-8">
+                      <label class="form-label small fw-semibold mb-1" for="dish-category">Category *</label>
+                      <input type="text" class="form-control form-control-sm" id="dish-category" placeholder="e.g., Heritage Curries" required>
+                      <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="col-4">
+                      <label class="form-label small fw-semibold mb-1" for="dish-spice">Spice (0–3)</label>
+                      <input type="number" class="form-control form-control-sm" id="dish-spice" min="0" max="3" value="1">
+                    </div>
+                  </div>
+                  <div class="mb-2">
+                    <label class="form-label small fw-semibold mb-1" for="dish-diet">Tags (comma separated)</label>
+                    <input type="text" class="form-control form-control-sm" id="dish-diet" placeholder="Signature, Jain Available">
+                  </div>
+                  <div class="mb-2">
+                    <label class="form-label small fw-semibold mb-1" for="dish-image">Image URL (optional)</label>
+                    <input type="text" class="form-control form-control-sm" id="dish-image" placeholder="https://... (broken URLs auto-fallback!)" data-rule="urlOptional" data-error="Use https://, assets/, or leave blank.">
+                    <div class="invalid-feedback"></div>
+                  </div>
+                  <div class="mb-2">
+                    <label class="form-label small fw-semibold mb-1" for="dish-desc">Description *</label>
+                    <textarea class="form-control form-control-sm" id="dish-desc" rows="2" required></textarea>
+                    <div class="invalid-feedback"></div>
+                  </div>
+                  <div class="form-check mb-3">
+                    <input class="form-check-input" type="checkbox" id="dish-featured">
+                    <label class="form-check-label small" for="dish-featured">Feature on Home Page</label>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-terracotta btn-sm flex-grow-1" id="dish-submit-btn">Save Dish</button>
+                    <button type="button" class="btn btn-fluent-outline btn-sm d-none" id="dish-cancel-btn">Cancel</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div class="col-lg-8">
+              <div class="fluent-card overflow-hidden">
+                <div class="p-3 border-bottom d-flex justify-content-between align-items-center bg-parchment">
+                  <span class="small fw-bold text-espresso">Live Menu Items</span>
+                  <a href="menu.html" class="small fw-bold text-terracotta text-decoration-none">Preview menu.html <i class="bi bi-box-arrow-up-right"></i></a>
+                </div>
+                <div class="table-responsive">
+                  <table class="table table-hover align-middle mb-0 small">
+                    <thead class="table-light">
+                      <tr>
+                        <th>Dish</th>
+                        <th>Cuisine / Category</th>
+                        <th>Price</th>
+                        <th>Home</th>
+                        <th class="text-end">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="admin-menu-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MEMOS EDITOR TAB -->
+        <div class="tab-pane fade" id="tab-memos" role="tabpanel">
+          <div class="row g-4">
+            <div class="col-lg-4">
+              <div class="fluent-card p-4">
+                <h2 class="h6 fw-bold mb-3">Post Announcement or Notice</h2>
+                <form id="admin-memo-form" novalidate>
+                  <div class="mb-2">
+                    <label class="form-label small fw-semibold mb-1" for="adm-memo-type">Type *</label>
+                    <select class="form-select form-select-sm" id="adm-memo-type" required>
+                      <option value="Announcement">Announcement</option>
+                      <option value="Hours Clarification">Hours Clarification</option>
+                      <option value="Branch & Group Note">Branch &amp; Group Note</option>
+                      <option value="Guest Memory">Guest Memory</option>
+                    </select>
+                  </div>
+                  <div class="mb-2">
+                    <label class="form-label small fw-semibold mb-1" for="adm-memo-title">Headline *</label>
+                    <input type="text" class="form-control form-control-sm" id="adm-memo-title" required data-rule="name" data-error="Please enter a headline.">
+                    <div class="invalid-feedback"></div>
+                  </div>
+                  <div class="mb-2">
+                    <label class="form-label small fw-semibold mb-1" for="adm-memo-author">Author / Label *</label>
+                    <input type="text" class="form-control form-control-sm" id="adm-memo-author" value="Management · Airport Circle" required>
+                    <div class="invalid-feedback"></div>
+                  </div>
+                  <div class="mb-2">
+                    <label class="form-label small fw-semibold mb-1" for="adm-memo-body">Message *</label>
+                    <textarea class="form-control form-control-sm" id="adm-memo-body" rows="3" required></textarea>
+                    <div class="invalid-feedback"></div>
+                  </div>
+                  <div class="form-check mb-3">
+                    <input class="form-check-input" type="checkbox" id="adm-memo-pinned" checked>
+                    <label class="form-check-label small" for="adm-memo-pinned">Pin to top (also shows on Home)</label>
+                  </div>
+                  <button type="submit" class="btn btn-terracotta btn-sm w-100">Add Memo</button>
+                </form>
+              </div>
+            </div>
+
+            <div class="col-lg-8">
+              <div class="fluent-card overflow-hidden">
+                <div class="p-3 border-bottom d-flex justify-content-between align-items-center bg-parchment">
+                  <span class="small fw-bold text-espresso">Active Notices &amp; Guest Memories</span>
+                  <a href="memo.html" class="small fw-bold text-terracotta text-decoration-none">Preview memo.html <i class="bi bi-box-arrow-up-right"></i></a>
+                </div>
+                <div class="list-group list-group-flush" id="admin-memos-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FALLBACK QA TEST TAB -->
+        <div class="tab-pane fade" id="tab-qa" role="tabpanel">
+          <div class="fluent-card p-4">
+            <h2 class="h5 fw-bold mb-2"><i class="bi bi-shield-check text-terracotta me-2"></i>Verify Global 404 Image Fallback &amp; Error Toasts</h2>
+            <p class="small text-secondary-warm mb-4">
+              Click the button below to inject a deliberately broken image URL (<code>https://invalid.example/404-dish.jpg</code>) and confirm that <code>assets/js/error-handler.js</code> automatically swaps it for our offline inline SVG diamond-grid Data URI and displays the <strong>Switched to default</strong> pill overlay.
+            </p>
+            <div class="d-flex flex-wrap gap-2 mb-4">
+              <button type="button" class="btn btn-terracotta btn-sm" id="test-broken-img-btn">
+                <i class="bi bi-image-alt me-1"></i> Inject Broken Image (404 Test)
+              </button>
+              <button type="button" class="btn btn-fluent-outline btn-sm" id="test-toast-btn">
+                <i class="bi bi-bell me-1"></i> Trigger Fluent Toast Banner
+              </button>
+            </div>
+            <div class="row g-3" id="qa-img-sandbox"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/error-handler.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/validation.js"></script>
+  <script>
+    (async function () {
+      var esc = window.SorathStore.escapeHtml;
+      var inr = window.SorathStore.formatINR;
+
+      var gate = document.getElementById('pin-gate-section');
+      var workspace = document.getElementById('studio-workspace');
+      var lockBtn = document.getElementById('studio-lock-btn');
+      var pinForm = document.getElementById('pin-form');
+      var pinInput = document.getElementById('pin-input');
+      var pinError = document.getElementById('pin-error');
+
+      var menuData = await window.SorathStore.getMenu();
+      var memoData = await window.SorathStore.getMemos();
+
+      function syncAuthUI() {
+        var unlocked = window.SorathValidation.isAdminAuthenticated();
+        gate.classList.toggle('d-none', unlocked);
+        workspace.classList.toggle('d-none', !unlocked);
+        lockBtn.classList.toggle('d-none', !unlocked);
+        if (unlocked) {
+          renderMenuTable();
+          renderMemosList();
+        }
+      }
+
+      pinForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (window.SorathValidation.verifyPin(pinInput.value)) {
+          pinError.classList.add('d-none');
+          pinInput.value = '';
+          syncAuthUI();
+          window.SorathError.showToast('Owner Studio unlocked (Demo mode).', 'success');
+        } else {
+          pinError.classList.remove('d-none');
+          pinInput.classList.remove('shake-error');
+          void pinInput.offsetWidth;
+          pinInput.classList.add('shake-error');
+          pinInput.select();
+        }
+      });
+
+      lockBtn.addEventListener('click', function () {
+        window.SorathValidation.lockAdmin();
+        syncAuthUI();
+        window.SorathError.showToast('Studio locked.', 'info');
+      });
+
+      /* Tab pills active styling sync */
+      document.querySelectorAll('#studioTabs button').forEach(function (btn) {
+        btn.addEventListener('shown.bs.tab', function () {
+          document.querySelectorAll('#studioTabs button').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+        });
+      });
+
+      /* MENU CRUD */
+      var menuTbody = document.getElementById('admin-menu-tbody');
+      var menuForm = document.getElementById('admin-menu-form');
+      var editIdInput = document.getElementById('edit-dish-id');
+      var cancelEditBtn = document.getElementById('dish-cancel-btn');
+      var menuFormTitle = document.getElementById('menu-form-title');
+      var dishSubmitBtn = document.getElementById('dish-submit-btn');
+
+      function renderMenuTable() {
+        var items = menuData.items || [];
+        document.getElementById('count-menu').textContent = String(items.length);
+        menuTbody.innerHTML = items.map(function (item) {
+          return (
+            '<tr>' +
+              '<td>' +
+                '<div class="d-flex align-items-center gap-2">' +
+                  '<div class="rounded-2 overflow-hidden flex-shrink-0 bg-parchment-deep" style="width:44px;height:36px;">' +
+                    '<img src="' + esc(item.image) + '" alt="' + esc(item.name) + '" class="w-100 h-100" style="object-fit:cover;">' +
+                  '</div>' +
+                  '<div><div class="fw-bold text-espresso">' + esc(item.name) + '</div><div class="text-muted-warm" style="font-size:0.72rem;">' + esc((item.dietary || []).slice(0, 2).join(' · ')) + '</div></div>' +
+                '</div>' +
+              '</td>' +
+              '<td><span class="fw-medium">' + esc(item.cuisine) + '</span><br><span class="text-muted-warm" style="font-size:0.72rem;">' + esc(item.category) + '</span></td>' +
+              '<td class="fw-bold text-terracotta">' + inr(item.price) + '</td>' +
+              '<td>' + (item.featured ? '<i class="bi bi-star-fill text-brass" title="Featured"></i>' : '<i class="bi bi-star text-muted opacity-25"></i>') + '</td>' +
+              '<td class="text-end">' +
+                '<button type="button" class="btn btn-sm btn-link text-espresso p-1" data-edit="' + esc(item.id) + '" title="Edit"><i class="bi bi-pencil-square"></i></button>' +
+                '<button type="button" class="btn btn-sm btn-link text-danger p-1" data-del="' + esc(item.id) + '" title="Delete"><i class="bi bi-trash3"></i></button>' +
+              '</td>' +
+            '</tr>'
+          );
+        }).join('');
+      }
+
+      function clearDishEdit() {
+        editIdInput.value = '';
+        menuFormTitle.textContent = 'Add New Dish';
+        dishSubmitBtn.textContent = 'Save Dish';
+        cancelEditBtn.classList.add('d-none');
+        window.SorathValidation.resetFormValidation(menuForm);
+      }
+
+      cancelEditBtn.addEventListener('click', clearDishEdit);
+
+      menuTbody.addEventListener('click', function (e) {
+        var editBtn = e.target.closest('[data-edit]');
+        if (editBtn) {
+          var id = editBtn.getAttribute('data-edit');
+          var found = (menuData.items || []).find(function (i) { return i.id === id; });
+          if (!found) return;
+          editIdInput.value = found.id;
+          document.getElementById('dish-name').value = found.name;
+          document.getElementById('dish-cuisine').value = found.cuisine;
+          document.getElementById('dish-price').value = found.price;
+          document.getElementById('dish-category').value = found.category;
+          document.getElementById('dish-spice').value = found.spiceLevel || 0;
+          document.getElementById('dish-diet').value = (found.dietary || []).join(', ');
+          document.getElementById('dish-image').value = found.image || '';
+          document.getElementById('dish-desc').value = found.description || '';
+          document.getElementById('dish-featured').checked = Boolean(found.featured);
+          menuFormTitle.textContent = 'Edit Dish';
+          dishSubmitBtn.textContent = 'Update Dish';
+          cancelEditBtn.classList.remove('d-none');
+          document.getElementById('dish-name').focus();
+          return;
+        }
+        var delBtn = e.target.closest('[data-del]');
+        if (delBtn) {
+          var delId = delBtn.getAttribute('data-del');
+          menuData.items = (menuData.items || []).filter(function (i) { return i.id !== delId; });
+          window.SorathStore.saveMenu(menuData);
+          renderMenuTable();
+          window.SorathError.showToast('Dish removed from menu.', 'info');
+        }
+      });
+
+      window.SorathValidation.attachInlineValidation(menuForm, function () {
+        var id = editIdInput.value;
+        var tags = document.getElementById('dish-diet').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+        var imgUrl = document.getElementById('dish-image').value.trim() || 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1000&q=80';
+
+        var entry = {
+          id: id || ('custom-' + Date.now()),
+          name: document.getElementById('dish-name').value.trim(),
+          cuisine: document.getElementById('dish-cuisine').value,
+          category: document.getElementById('dish-category').value.trim(),
+          price: Number(document.getElementById('dish-price').value),
+          description: document.getElementById('dish-desc').value.trim(),
+          dietary: tags.length ? tags : ['Vegetarian'],
+          spiceLevel: Number(document.getElementById('dish-spice').value) || 0,
+          prepTime: '12 mins',
+          image: imgUrl,
+          featured: document.getElementById('dish-featured').checked
+        };
+
+        if (id) {
+          menuData.items = (menuData.items || []).map(function (i) { return i.id === id ? entry : i; });
+          window.SorathError.showToast('Updated "' + entry.name + '".', 'success');
+        } else {
+          menuData.items.unshift(entry);
+          window.SorathError.showToast('Added "' + entry.name + '" to menu.', 'success');
+        }
+
+        window.SorathStore.saveMenu(menuData);
+        clearDishEdit();
+        renderMenuTable();
+      });
+
+      /* MEMOS CRUD */
+      var memosList = document.getElementById('admin-memos-list');
+      var memoForm = document.getElementById('admin-memo-form');
+
+      function renderMemosList() {
+        var list = memoData.memos || [];
+        document.getElementById('count-memos').textContent = String(list.length);
+        memosList.innerHTML = list.map(function (m) {
+          return (
+            '<div class="list-group-item p-3 d-flex justify-content-between align-items-start gap-3">' +
+              '<div>' +
+                '<div class="d-flex align-items-center gap-2 mb-1">' +
+                  (m.pinned ? '<span class="badge bg-dark text-white">Pinned</span>' : '') +
+                  '<span class="diet-chip signature">' + esc(m.type) + '</span>' +
+                  '<span class="small text-muted-warm">' + esc(m.date) + '</span>' +
+                '</div>' +
+                '<div class="fw-bold small text-espresso">' + esc(m.title) + '</div>' +
+                '<div class="small text-secondary-warm">' + esc(m.body) + '</div>' +
+              '</div>' +
+              '<div class="d-flex gap-1 flex-shrink-0">' +
+                '<button type="button" class="btn btn-sm btn-outline-secondary" data-pin="' + esc(m.id) + '" title="Toggle Pin"><i class="bi bi-pin-angle' + (m.pinned ? '-fill text-terracotta' : '') + '"></i></button>' +
+                '<button type="button" class="btn btn-sm btn-outline-danger" data-del-memo="' + esc(m.id) + '" title="Delete"><i class="bi bi-trash3"></i></button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      memosList.addEventListener('click', function (e) {
+        var pinBtn = e.target.closest('[data-pin]');
+        if (pinBtn) {
+          var pid = pinBtn.getAttribute('data-pin');
+          memoData.memos = (memoData.memos || []).map(function (m) {
+            if (m.id === pid) m.pinned = !m.pinned;
+            return m;
+          });
+          window.SorathStore.saveMemos(memoData);
+          renderMemosList();
+          return;
+        }
+        var delBtn = e.target.closest('[data-del-memo]');
+        if (delBtn) {
+          var mid = delBtn.getAttribute('data-del-memo');
+          memoData.memos = (memoData.memos || []).filter(function (m) { return m.id !== mid; });
+          window.SorathStore.saveMemos(memoData);
+          renderMemosList();
+          window.SorathError.showToast('Memo deleted.', 'info');
+        }
+      });
+
+      window.SorathValidation.attachInlineValidation(memoForm, function () {
+        var type = document.getElementById('adm-memo-type').value;
+        var entry = {
+          id: 'memo-' + Date.now(),
+          type: type,
+          title: document.getElementById('adm-memo-title').value.trim(),
+          body: document.getElementById('adm-memo-body').value.trim(),
+          author: document.getElementById('adm-memo-author').value.trim(),
+          date: new Date().toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }),
+          pinned: document.getElementById('adm-memo-pinned').checked,
+          badge: type === 'Hours Clarification' ? 'Important Notice' : type
+        };
+        memoData.memos.unshift(entry);
+        window.SorathStore.saveMemos(memoData);
+        window.SorathValidation.resetFormValidation(memoForm);
+        document.getElementById('adm-memo-author').value = 'Management · Airport Circle';
+        document.getElementById('adm-memo-pinned').checked = true;
+        renderMemosList();
+        window.SorathError.showToast('New memo published to memo.html!', 'success');
+      });
+
+      /* Export & Reset */
+      document.getElementById('export-menu-btn').addEventListener('click', function () {
+        window.SorathStore.exportJson('menu', menuData);
+      });
+      document.getElementById('export-memos-btn').addEventListener('click', function () {
+        window.SorathStore.exportJson('memos', memoData);
+      });
+      document.getElementById('reset-all-btn').addEventListener('click', function () {
+        menuData = window.SorathStore.resetResource('menu');
+        memoData = window.SorathStore.resetResource('memos');
+        renderMenuTable();
+        renderMemosList();
+        window.SorathError.showToast('Restored default menu.json and memos.json seed data.', 'success');
+      });
+
+      /* Fallback QA Test */
+      document.getElementById('test-broken-img-btn').addEventListener('click', function () {
+        var box = document.getElementById('qa-img-sandbox');
+        var col = document.createElement('div');
+        col.className = 'col-md-6';
+        col.innerHTML =
+          '<div class="fluent-card overflow-hidden">' +
+            '<div class="position-relative" style="aspect-ratio:16/10;background:var(--bg-parchment-deep);">' +
+              '<img src="https://invalid.sorath-test.local/missing-dish-404.jpg?t=' + Date.now() + '" alt="Simulated 404 Dish Preview" class="w-100 h-100" style="object-fit:cover;">' +
+            '</div>' +
+            '<div class="p-3 small text-secondary-warm">Deliberately broken URL → automatically replaced by offline Sorath inline SVG Data URI + <strong>Switched to default</strong> pill.</div>' +
+          '</div>';
+        box.prepend(col);
+      });
+      document.getElementById('test-toast-btn').addEventListener('click', function () {
+        window.SorathError.showToast('Warm Fluent error/info toast banner is active and non-intrusive.', 'warning');
+      });
+
+      syncAuthUI();
+    })();
+  </script>
+</body>
+</html>
